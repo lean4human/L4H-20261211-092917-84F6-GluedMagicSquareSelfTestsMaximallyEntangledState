@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-092917-84F6-GluedMagicSquareSelfTestsMaximallyEntangledState",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the glued magic square game self-test the maximally entangled state of local dimension four, $\\lvert\\Phi_4\\rangle=\\frac12\\sum_{j=0}^{3}\\lvert j\\rangle_A\\otimes\\lvert j\\rangle_B$?\n\nShow that a strategy with $\\lvert\\Phi_4\\rangle$ wins with probability one and that there exist $\\varepsilon_0\\ge 0$ and a continuous $\\delta\\colon[0,\\infty)\\to[0,\\infty)$ with $\\delta(0)=0$ satisfying the following condition. For every $0\\le\\varepsilon\\le\\varepsilon_0$ and every finite-dimensional projective quantum strategy with shared unit vector $\\lvert\\psi\\rangle\\in H_A\\otimes H_B$ and winning probability at least $1-\\varepsilon$, there exist finite-dimensional auxiliary Hilbert spaces $K_A,K_B$, local linear isometries $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ and $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$, and a unit vector $\\lvert\\eta\\rangle\\in K_A\\otimes K_B$ such that\n$$\n\\big\\|(U_A\\otimes U_B)\\lvert\\psi\\rangle-\\lvert\\Phi_4\\rangle\\otimes\\lvert\\eta\\rangle\\big\\|\\le\\delta(\\varepsilon).\n$$\nIn the equation, the tensor factors on the right are ordered to match the two local output spaces. The conclusion concerns the shared state.",
+          "title": "The glued magic square self-tests a maximally entangled state",
+          "value": "The question asks whether optimal performance certifies a fixed entangled state shared by the players even though the authors exhibit inequivalent perfect measurement strategies."
+        },
+        "zh": {
+          "statement": "粘合魔方阵游戏是否自测试局部维数为四的最大纠缠态 $\\lvert\\Phi_4\\rangle=\\frac12\\sum_{j=0}^{3}\\lvert j\\rangle_A\\otimes\\lvert j\\rangle_B$？\n\n证明存在使用 $\\lvert\\Phi_4\\rangle$ 且胜率为一的策略，并且存在 $\\varepsilon_0\\ge 0$ 和满足 $\\delta(0)=0$ 的连续函数 $\\delta\\colon[0,\\infty)\\to[0,\\infty)$，使得下列条件成立。对每个 $0\\le\\varepsilon\\le\\varepsilon_0$，以及每个共享单位向量 $\\lvert\\psi\\rangle\\in H_A\\otimes H_B$ 且胜率至少为 $1-\\varepsilon$ 的有限维投影测量量子策略，存在有限维辅助希尔伯特空间 $K_A,K_B$、局部线性等距映射 $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ 和 $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$，以及单位向量 $\\lvert\\eta\\rangle\\in K_A\\otimes K_B$，使得\n$$\n\\big\\|(U_A\\otimes U_B)\\lvert\\psi\\rangle-\\lvert\\Phi_4\\rangle\\otimes\\lvert\\eta\\rangle\\big\\|\\le\\delta(\\varepsilon).\n$$\n式中，右侧张量因子按两方的局部输出空间重排。结论描述的是共享状态。",
+          "title": "粘合魔方阵游戏自测试最大纠缠态",
+          "value": "原问考察最优胜率能否认证双方共享的固定纠缠态。作者为同一游戏构造了两套彼此不等价的完美测量策略。"
+        }
+      },
+      "source": {
+        "authors": [
+          "David Cui",
+          "Arthur Mehta",
+          "Hamoon Mousavi",
+          "Seyed Sajjad Nezhadi"
+        ],
+        "locator": "Further work, item six, page eight of the fifth preprint version. See also Preliminaries on pages ten through twelve and Section Nine, Figure Four, on page thirty-nine.",
+        "path": "README.md",
+        "prior_credit": "Cui, Mehta, Mousavi, and Nezhadi posed the state self-testing question and gave explicit perfect strategies. Their fifth preprint version credits Laura Mančinska, Thor Gabelgaard Nielsen, and Jitendra Prakash with the affirmative answer and reports their self-testing result for convex combinations of the two strategies.",
+        "revision": "216b05742d2edefa0b0a939bb68b782c05378ad1",
+        "sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528"
+      },
+      "state": "preparing",
+      "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
+    }
+  }
 }
