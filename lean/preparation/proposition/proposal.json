@@ -1,0 +1,138 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Read an index in a tuple as a variable with values in $\\{-1,+1\\}$. The ten tuples in $\\mathcal C_+$ have prescribed product $+1$. The glued tuple $c_-$ has prescribed product $-1$.\n$$\n\\begin{aligned}\n\\mathcal C_+={}&\\{(1,2,3),(4,5,6),(7,8,9),(10,11,12),(13,14,15),(16,17,18),\\\\\n&\\qquad(1,4,7),(2,5,8),(11,14,17),(12,15,18)\\},\\\\\nc_-={}&(3,6,9,10,13,16).\n\\end{aligned}\n$$",
+      "id": "contexts",
+      "lean_fragment": "  let variables : Fin 11 → List (Fin 18) := fun q =>\n    match q.val with\n    | 0 => [0, 1, 2]\n    | 1 => [3, 4, 5]\n    | 2 => [6, 7, 8]\n    | 3 => [9, 10, 11]\n    | 4 => [12, 13, 14]\n    | 5 => [15, 16, 17]\n    | 6 => [0, 3, 6]\n    | 7 => [1, 4, 7]\n    | 8 => [10, 13, 16]\n    | 9 => [11, 14, 17]\n    | _ => [2, 5, 8, 9, 12, 15]",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The referee uniformly samples one of the thirty-six pairs $(c,j)$ with $j$ a variable in context $c$. Alice receives $c$ and assigns a sign to every variable in it. Bob receives $j$ and returns one sign. They win when Alice's product equals the prescribed sign and her sign at $j$ equals Bob's.",
+      "id": "questions-and-payoff",
+      "lean_fragment": "  let winningWeight := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ)\n      (A : Alice a) (B : Bob b) (q : Fin 11) (k : Fin (variables q).length)\n      (x : Answer q) (y : Bool) =>\n    let parity := (Finset.univ.sum (fun j : Fin (variables q).length =>\n      if x j then (1 : ℕ) else 0)) % 2\n    if parity = (if q.val = 10 then 1 else 0) ∧ x k = y then\n      normSq (actLocally (A q x) (B ((variables q).get k) y) ψ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A strategy uses finite-dimensional complex Hilbert spaces, a bipartite unit vector and a complete projective measurement for each input.",
+      "id": "projective-measurements",
+      "lean_fragment": "  let Answer := fun q : Fin 11 => Fin (variables q).length → Bool\n  let Alice := fun d : ℕ => (q : Fin 11) → Answer q → Fin d → Fin d → ℂ\n  let Bob := fun d : ℕ => Fin 18 → Bool → Fin d → Fin d → ℂ\n  let identityEntry := fun {d : ℕ} (r s : Fin d) =>\n    if r = s then (1 : ℂ) else 0\n  let isMeasurement := fun {d : ℕ} {O : Type} [Fintype O]\n      (M : O → Fin d → Fin d → ℂ) =>\n    (∀ o r s, M o r s = star (M o s r)) ∧\n    (∀ o r s, Finset.univ.sum (fun k : Fin d => M o r k * M o k s) = M o r s) ∧\n    (∀ o p, o ≠ p → ∀ r s,\n      Finset.univ.sum (fun k : Fin d => M o r k * M p k s) = 0) ∧\n    (∀ r s, Finset.univ.sum (fun o : O => M o r s) = identityEntry r s)\n  let normSq := fun {I J : Type} [Fintype I] [Fintype J] (ψ : I → J → ℂ) =>\n    Finset.univ.sum (fun i : I => Finset.univ.sum (fun j : J => Complex.normSq (ψ i j)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For the projections $E_{c,x}$ and $F_{j,y}$ corresponding to outcomes $x$ and $y$, their joint probability on input $(c,j)$ is\n$$\n\\big\\|(E_{c,x}\\otimes F_{j,y})\\lvert\\psi\\rangle\\big\\|^2.\n$$",
+      "id": "probability",
+      "lean_fragment": "  let actLocally := fun {I J K L : Type} [Fintype I] [Fintype J]\n      (U : K → I → ℂ) (V : L → J → ℂ) (ψ : I → J → ℂ) (r : K) (s : L) =>\n    Finset.univ.sum (fun i : I =>\n      Finset.univ.sum (fun j : J => U r i * V s j * ψ i j))\n  let winningWeight := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ)\n      (A : Alice a) (B : Bob b) (q : Fin 11) (k : Fin (variables q).length)\n      (x : Answer q) (y : Bool) =>\n    let parity := (Finset.univ.sum (fun j : Fin (variables q).length =>\n      if x j then (1 : ℕ) else 0)) % 2\n    if parity = (if q.val = 10 then 1 else 0) ∧ x k = y then\n      normSq (actLocally (A q x) (B ((variables q).get k) y) ψ)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Averaging the sum of these probabilities over the accepted outcomes for each of the thirty-six inputs gives the winning probability.",
+      "id": "score",
+      "lean_fragment": "  let score := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ) (A : Alice a) (B : Bob b) =>\n    (Finset.univ.sum (fun q : Fin 11 =>\n      Finset.univ.sum (fun k : Fin (variables q).length =>\n        Finset.univ.sum (fun x : Answer q =>\n          Finset.univ.sum (fun y : Bool => winningWeight ψ A B q k x y))))) / 36",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the glued magic square game self-test the maximally entangled state of local dimension four, $\\lvert\\Phi_4\\rangle=\\frac12\\sum_{j=0}^{3}\\lvert j\\rangle_A\\otimes\\lvert j\\rangle_B$?\n\nShow that a strategy with $\\lvert\\Phi_4\\rangle$ wins with probability one",
+      "id": "perfect-state",
+      "lean_fragment": "  let phi : Fin 4 → Fin 4 → ℂ := fun i j => identityEntry i j / 2\n  (∃ (A : Alice 4) (B : Bob 4),\n    (∀ q, isMeasurement (A q)) ∧ (∀ j, isMeasurement (B j)) ∧ score phi A B = 1) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist $\\varepsilon_0\\ge 0$ and a continuous $\\delta\\colon[0,\\infty)\\to[0,\\infty)$ with $\\delta(0)=0$ satisfying the following condition. For every $0\\le\\varepsilon\\le\\varepsilon_0$",
+      "id": "error-quantifiers",
+      "lean_fragment": "  ∃ (threshold : NNReal) (error : NNReal → NNReal),\n    Continuous error ∧ error 0 = 0 ∧\n    ∀ (ε : NNReal), ε ≤ threshold →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every $0\\le\\varepsilon\\le\\varepsilon_0$ and every finite-dimensional projective quantum strategy with shared unit vector $\\lvert\\psi\\rangle\\in H_A\\otimes H_B$ and winning probability at least $1-\\varepsilon$,",
+      "id": "arbitrary-strategies",
+      "lean_fragment": "      ∀ (a b : ℕ) (ψ : Fin a → Fin b → ℂ) (A : Alice a) (B : Bob b),\n        normSq ψ = 1 →\n        (∀ q, isMeasurement (A q)) →\n        (∀ j, isMeasurement (B j)) →\n        1 - (ε : ℝ) ≤ score ψ A B →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "there exist finite-dimensional auxiliary Hilbert spaces $K_A,K_B$, local linear isometries $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ and $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$, and a unit vector $\\lvert\\eta\\rangle\\in K_A\\otimes K_B$",
+      "id": "local-extraction",
+      "lean_fragment": "        ∃ (u v : ℕ) (U : Fin 4 × Fin u → Fin a → ℂ)\n          (V : Fin 4 × Fin v → Fin b → ℂ) (junk : Fin u → Fin v → ℂ),\n          isIsometry U ∧ isIsometry V ∧ normSq junk = 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\big\\|(U_A\\otimes U_B)\\lvert\\psi\\rangle-\\lvert\\Phi_4\\rangle\\otimes\\lvert\\eta\\rangle\\big\\|\\le\\delta(\\varepsilon).\n$$\nIn the equation, the tensor factors on the right are ordered to match the two local output spaces. The conclusion concerns the shared state.",
+      "id": "state-distance",
+      "lean_fragment": "          Real.sqrt (normSq (fun (r : Fin 4 × Fin u) (s : Fin 4 × Fin v) =>\n            actLocally U V ψ r s - phi r.1 s.1 * junk r.2 s.2)) ≤ (error ε : ℝ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "local linear isometries $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ and $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$,",
+      "id": "isometry-definition",
+      "lean_fragment": "  let isIsometry := fun {d : ℕ} {K : Type} [Fintype K] (U : K → Fin d → ℂ) =>\n    ∀ r s, Finset.univ.sum (fun k : K => star (U k r) * U k s) = identityEntry r s",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-216b05742d2edefa0b0a939bb68b782c05378ad1",
+  "reading": {
+    "en": {
+      "contribution": "The target specifies the glued magic square and asks for perfect play using the maximally entangled state of local dimension four, together with extraction of that state from every sufficiently successful finite dimensional projective strategy by local isometries and a shared auxiliary state. It follows the nonnegative error threshold stated by the authors, including exact play at zero error.",
+      "credit": "David Cui, Arthur Mehta, Hamoon Mousavi, and Seyed Sajjad Nezhadi asked this question in item six of Further work and exhibited perfect strategies with different dimensions. Their fifth preprint version credits Laura Mančinska, Thor Gabelgaard Nielsen, and Jitendra Prakash with an affirmative answer using convex combinations of the two inequivalent strategies.",
+      "motivation": "Can winning a nonlocal game certify a particular entangled state even when the measurements of perfect strategies differ? The glued magic square gives a concrete finite game for exploring state certification from correlations.",
+      "statement": "Does the glued magic square game self-test the maximally entangled state of local dimension four, $\\lvert\\Phi_4\\rangle=\\frac12\\sum_{j=0}^{3}\\lvert j\\rangle_A\\otimes\\lvert j\\rangle_B$?\n\nShow that a strategy with $\\lvert\\Phi_4\\rangle$ wins with probability one and that there exist $\\varepsilon_0\\ge 0$ and a continuous $\\delta\\colon[0,\\infty)\\to[0,\\infty)$ with $\\delta(0)=0$ satisfying the following condition. For every $0\\le\\varepsilon\\le\\varepsilon_0$ and every finite-dimensional projective quantum strategy with shared unit vector $\\lvert\\psi\\rangle\\in H_A\\otimes H_B$ and winning probability at least $1-\\varepsilon$, there exist finite-dimensional auxiliary Hilbert spaces $K_A,K_B$, local linear isometries $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ and $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$, and a unit vector $\\lvert\\eta\\rangle\\in K_A\\otimes K_B$ such that\n$$\n\\big\\|(U_A\\otimes U_B)\\lvert\\psi\\rangle-\\lvert\\Phi_4\\rangle\\otimes\\lvert\\eta\\rangle\\big\\|\\le\\delta(\\varepsilon).\n$$\nIn the equation, the tensor factors on the right are ordered to match the two local output spaces. The conclusion concerns the shared state.",
+      "title": "The glued magic square self-tests a maximally entangled state"
+    },
+    "zh": {
+      "contribution": "本命题精确定义粘合魔方阵游戏，要求局部维数为四的最大纠缠态可实现完美获胜，并要求每个满足胜率下界的有限维投影测量策略均可通过局部等距映射提取该态及一个归一化辅助态。误差阈值依原文允许为零，涵盖完美获胜时的精确提取。",
+      "credit": "David Cui、Arthur Mehta、Hamoon Mousavi 和 Seyed Sajjad Nezhadi 在进一步工作第六项提出此问，并构造了不同维数的完美策略。第五版预印本将肯定解答归功于 Laura Mančinska、Thor Gabelgaard Nielsen 和 Jitendra Prakash，记载了他们关于两套不等价策略的凸组合的自测试结果。",
+      "motivation": "非局域游戏的完美策略可以采用不同的测量算子。粘合魔方阵提供了一个具体的有限游戏，用于研究能否仅凭获胜表现认证双方共享的特定纠缠态。",
+      "statement": "粘合魔方阵游戏是否自测试局部维数为四的最大纠缠态 $\\lvert\\Phi_4\\rangle=\\frac12\\sum_{j=0}^{3}\\lvert j\\rangle_A\\otimes\\lvert j\\rangle_B$？\n\n证明存在使用 $\\lvert\\Phi_4\\rangle$ 且胜率为一的策略，并且存在 $\\varepsilon_0\\ge 0$ 和满足 $\\delta(0)=0$ 的连续函数 $\\delta\\colon[0,\\infty)\\to[0,\\infty)$，使得下列条件成立。对每个 $0\\le\\varepsilon\\le\\varepsilon_0$，以及每个共享单位向量 $\\lvert\\psi\\rangle\\in H_A\\otimes H_B$ 且胜率至少为 $1-\\varepsilon$ 的有限维投影测量量子策略，存在有限维辅助希尔伯特空间 $K_A,K_B$、局部线性等距映射 $U_A\\colon H_A\\to\\mathbb C^4\\otimes K_A$ 和 $U_B\\colon H_B\\to\\mathbb C^4\\otimes K_B$，以及单位向量 $\\lvert\\eta\\rangle\\in K_A\\otimes K_B$，使得\n$$\n\\big\\|(U_A\\otimes U_B)\\lvert\\psi\\rangle-\\lvert\\Phi_4\\rangle\\otimes\\lvert\\eta\\rangle\\big\\|\\le\\delta(\\varepsilon).\n$$\n式中，右侧张量因子按两方的局部输出空间重排。结论描述的是共享状态。",
+      "title": "粘合魔方阵游戏自测试最大纠缠态"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-092917-84F6-GluedMagicSquareSelfTestsMaximallyEntangledState",
+  "review_scope": {
+    "boundary_cases": "All legal questions, including the six incidences in the glued context, enter the score. Error zero is included and threshold zero is permitted by the original wording. Empty-dimensional state spaces are excluded by the unit-vector premises and auxiliary unit-vector conclusion.",
+    "correspondence": {
+      "conclusion": "Existence of complete projective perfect play on the dimension-four state, together with local isometric extraction of that state tensored with a normalized shared auxiliary vector up to the chosen continuous error bound.",
+      "correspondence": "Orthonormal expansion makes the matrix, tensor-action, projective-measurement, squared-norm and column-isometry formulas exactly the stated finite-dimensional objects. Boolean parity and the zero-based context lists realize Figure Four. The concluding distance is the first of the source self-test inequalities.",
+      "definitions": "Use the eighteen-variable eleven-context game from Figure Four, the finite complex Hilbert spaces and maximally entangled states of subsection Two dot One, the projective strategies and scores of subsection Two dot Two, and the linear constraint winning rule of subsection Two dot Three.",
+      "hypotheses": "The perfect strategy uses the fixed local dimension four state exhibited in Section Nine. The extraction condition is universal over errors within the common nonnegative threshold and all finite-dimensional projective strategies with normalized shared vector and winning score at least one minus the error.",
+      "reviewer": "site-review-1Hc3wq8_t_MOhSPDapPD8ZItlUY_dFRIMtb7nae-nzA",
+      "scope": "This is the independent historical state self-testing question in item six. It uses the source literal allowance of zero threshold, and it requires the state conclusion alone. The fixed group decomposition from item two addresses a distinct proposition. The fifth preprint explicitly reports a later affirmative literature answer.",
+      "source_statement": "The original independent question is item six of Further work, page eight, arXiv fifth version dated September 2021. The authors ask whether the glued magic square is a self-test for the maximally entangled state, and say that this would certify the state even though the measurements are inequivalent."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its game and matrix operations locally. The literature credits later state self-testing to Mančinska, Nielsen and Prakash. The fixed TrureTuring group-decomposition result cannot supply this target, and no complete fixed Lean declaration for state extraction is supplied.",
+    "domains": "Eleven Alice contexts, eighteen Bob variables, Boolean signs for the mod-two system, and arbitrary finite local complex dimensions. The threshold and error values are nonnegative reals. Auxiliary dimensions are finite and may depend on each strategy.",
+    "nonvacuity": "The explicit dimension-four perfect-play conjunct preserves the optimality obligation and ensures the universal extraction condition is tested at least on perfect play. The zero error bound then requires exact equality after the local isometries.",
+    "preparer": "site-publication-216b05742d2edefa0b0a939bb68b782c05378ad1",
+    "reviewer": "site-review-1Hc3wq8_t_MOhSPDapPD8ZItlUY_dFRIMtb7nae-nzA",
+    "source_sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528",
+    "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "David Cui",
+      "Arthur Mehta",
+      "Hamoon Mousavi",
+      "Seyed Sajjad Nezhadi"
+    ],
+    "locator": "Further work, item six, page eight of the fifth preprint version. See also Preliminaries on pages ten through twelve and Section Nine, Figure Four, on page thirty-nine.",
+    "path": "README.md",
+    "prior_credit": "Cui, Mehta, Mousavi, and Nezhadi posed the state self-testing question and gave explicit perfect strategies. Their fifth preprint version credits Laura Mančinska, Thor Gabelgaard Nielsen, and Jitendra Prakash with the affirmative answer and reports their self-testing result for convex combinations of the two strategies.",
+    "revision": "216b05742d2edefa0b0a939bb68b782c05378ad1",
+    "sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528"
+  },
+  "source_digest": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528",
+  "sources": {
+    "README.md": {
+      "sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let variables : Fin 11 → List (Fin 18) := fun q =>\n    match q.val with\n    | 0 => [0, 1, 2]\n    | 1 => [3, 4, 5]\n    | 2 => [6, 7, 8]\n    | 3 => [9, 10, 11]\n    | 4 => [12, 13, 14]\n    | 5 => [15, 16, 17]\n    | 6 => [0, 3, 6]\n    | 7 => [1, 4, 7]\n    | 8 => [10, 13, 16]\n    | 9 => [11, 14, 17]\n    | _ => [2, 5, 8, 9, 12, 15]\n  let Answer := fun q : Fin 11 => Fin (variables q).length → Bool\n  let Alice := fun d : ℕ => (q : Fin 11) → Answer q → Fin d → Fin d → ℂ\n  let Bob := fun d : ℕ => Fin 18 → Bool → Fin d → Fin d → ℂ\n  let identityEntry := fun {d : ℕ} (r s : Fin d) =>\n    if r = s then (1 : ℂ) else 0\n  let isMeasurement := fun {d : ℕ} {O : Type} [Fintype O]\n      (M : O → Fin d → Fin d → ℂ) =>\n    (∀ o r s, M o r s = star (M o s r)) ∧\n    (∀ o r s, Finset.univ.sum (fun k : Fin d => M o r k * M o k s) = M o r s) ∧\n    (∀ o p, o ≠ p → ∀ r s,\n      Finset.univ.sum (fun k : Fin d => M o r k * M p k s) = 0) ∧\n    (∀ r s, Finset.univ.sum (fun o : O => M o r s) = identityEntry r s)\n  let normSq := fun {I J : Type} [Fintype I] [Fintype J] (ψ : I → J → ℂ) =>\n    Finset.univ.sum (fun i : I => Finset.univ.sum (fun j : J => Complex.normSq (ψ i j)))\n  let actLocally := fun {I J K L : Type} [Fintype I] [Fintype J]\n      (U : K → I → ℂ) (V : L → J → ℂ) (ψ : I → J → ℂ) (r : K) (s : L) =>\n    Finset.univ.sum (fun i : I =>\n      Finset.univ.sum (fun j : J => U r i * V s j * ψ i j))\n  let winningWeight := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ)\n      (A : Alice a) (B : Bob b) (q : Fin 11) (k : Fin (variables q).length)\n      (x : Answer q) (y : Bool) =>\n    let parity := (Finset.univ.sum (fun j : Fin (variables q).length =>\n      if x j then (1 : ℕ) else 0)) % 2\n    if parity = (if q.val = 10 then 1 else 0) ∧ x k = y then\n      normSq (actLocally (A q x) (B ((variables q).get k) y) ψ)\n    else 0\n  let score := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ) (A : Alice a) (B : Bob b) =>\n    (Finset.univ.sum (fun q : Fin 11 =>\n      Finset.univ.sum (fun k : Fin (variables q).length =>\n        Finset.univ.sum (fun x : Answer q =>\n          Finset.univ.sum (fun y : Bool => winningWeight ψ A B q k x y))))) / 36\n  let isIsometry := fun {d : ℕ} {K : Type} [Fintype K] (U : K → Fin d → ℂ) =>\n    ∀ r s, Finset.univ.sum (fun k : K => star (U k r) * U k s) = identityEntry r s\n  let phi : Fin 4 → Fin 4 → ℂ := fun i j => identityEntry i j / 2\n  (∃ (A : Alice 4) (B : Bob 4),\n    (∀ q, isMeasurement (A q)) ∧ (∀ j, isMeasurement (B j)) ∧ score phi A B = 1) ∧\n  ∃ (threshold : NNReal) (error : NNReal → NNReal),\n    Continuous error ∧ error 0 = 0 ∧\n    ∀ (ε : NNReal), ε ≤ threshold →\n      ∀ (a b : ℕ) (ψ : Fin a → Fin b → ℂ) (A : Alice a) (B : Bob b),\n        normSq ψ = 1 →\n        (∀ q, isMeasurement (A q)) →\n        (∀ j, isMeasurement (B j)) →\n        1 - (ε : ℝ) ≤ score ψ A B →\n        ∃ (u v : ℕ) (U : Fin 4 × Fin u → Fin a → ℂ)\n          (V : Fin 4 × Fin v → Fin b → ℂ) (junk : Fin u → Fin v → ℂ),\n          isIsometry U ∧ isIsometry V ∧ normSq junk = 1 ∧\n          Real.sqrt (normSq (fun (r : Fin 4 × Fin u) (s : Fin 4 × Fin v) =>\n            actLocally U V ψ r s - phi r.1 s.1 * junk r.2 s.2)) ≤ (error ε : ℝ)\n",
+    "state": "preparing",
+    "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
+  },
+  "target_id": "proposition"
+}
