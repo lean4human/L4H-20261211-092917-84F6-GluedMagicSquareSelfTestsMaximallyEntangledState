@@ -24,6 +24,30 @@
           "value": "原问考察最优胜率能否认证双方共享的固定纠缠态。作者为同一游戏构造了两套彼此不等价的完美测量策略。"
         }
       },
+      "review": {
+        "boundary_cases": "All legal questions, including the six incidences in the glued context, enter the score. Error zero is included and threshold zero is permitted by the original wording. Empty-dimensional state spaces are excluded by the unit-vector premises and auxiliary unit-vector conclusion.",
+        "correspondence": {
+          "conclusion": "Existence of complete projective perfect play on the dimension-four state, together with local isometric extraction of that state tensored with a normalized shared auxiliary vector up to the chosen continuous error bound.",
+          "correspondence": "Orthonormal expansion makes the matrix, tensor-action, projective-measurement, squared-norm and column-isometry formulas exactly the stated finite-dimensional objects. Boolean parity and the zero-based context lists realize Figure Four. The concluding distance is the first of the source self-test inequalities.",
+          "definitions": "Use the eighteen-variable eleven-context game from Figure Four, the finite complex Hilbert spaces and maximally entangled states of subsection Two dot One, the projective strategies and scores of subsection Two dot Two, and the linear constraint winning rule of subsection Two dot Three.",
+          "hypotheses": "The perfect strategy uses the fixed local dimension four state exhibited in Section Nine. The extraction condition is universal over errors within the common nonnegative threshold and all finite-dimensional projective strategies with normalized shared vector and winning score at least one minus the error.",
+          "reviewer": "site-review-1Hc3wq8_t_MOhSPDapPD8ZItlUY_dFRIMtb7nae-nzA",
+          "scope": "This is the independent historical state self-testing question in item six. It uses the source literal allowance of zero threshold, and it requires the state conclusion alone. The fixed group decomposition from item two addresses a distinct proposition. The fifth preprint explicitly reports a later affirmative literature answer.",
+          "source_statement": "The original independent question is item six of Further work, page eight, arXiv fifth version dated September 2021. The authors ask whether the glued magic square is a self-test for the maximally entangled state, and say that this would certify the state even though the measurements are inequivalent."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its game and matrix operations locally. The literature credits later state self-testing to Mančinska, Nielsen and Prakash. The fixed TrureTuring group-decomposition result cannot supply this target, and no complete fixed Lean declaration for state extraction is supplied.",
+        "domains": "Eleven Alice contexts, eighteen Bob variables, Boolean signs for the mod-two system, and arbitrary finite local complex dimensions. The threshold and error values are nonnegative reals. Auxiliary dimensions are finite and may depend on each strategy.",
+        "evidence": {
+          "audit_sha256": "da23845e583be1a609814d619df99b81237d39d7467baf5d6ea1fe2edf12b20e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "22918ca707c9719281730d17656d755564cb4d9a46aa68473b92eafc3892c8dd"
+        },
+        "nonvacuity": "The explicit dimension-four perfect-play conjunct preserves the optimality obligation and ensures the universal extraction condition is tested at least on perfect play. The zero error bound then requires exact equality after the local isometries.",
+        "preparer": "site-publication-216b05742d2edefa0b0a939bb68b782c05378ad1",
+        "reviewer": "site-review-1Hc3wq8_t_MOhSPDapPD8ZItlUY_dFRIMtb7nae-nzA",
+        "source_sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528",
+        "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
+      },
       "source": {
         "authors": [
           "David Cui",
@@ -37,7 +61,7 @@
         "revision": "216b05742d2edefa0b0a939bb68b782c05378ad1",
         "sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
     }
   }
