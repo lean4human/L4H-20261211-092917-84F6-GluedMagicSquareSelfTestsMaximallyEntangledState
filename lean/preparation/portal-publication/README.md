@@ -37,3 +37,23 @@ The portal freezes the statement below and registers the exact [Lean target](../
     \big\|(E_{c,x}\otimes F_{j,y})\lvert\psi\rangle\big\|^2.
     $$
     Averaging the sum of these probabilities over the accepted outcomes for each of the thirty-six inputs gives the winning probability.
+
+## Source attribution
+
+Authors: David Cui, Arthur Mehta, Hamoon Mousavi, Seyed Sajjad Nezhadi
+
+Location: Further work, item six, page eight of the fifth preprint version. See also Preliminaries on pages ten through twelve and Section Nine, Figure Four, on page thirty-nine.
+
+Cui, Mehta, Mousavi, and Nezhadi posed the state self-testing question and gave explicit perfect strategies. Their fifth preprint version credits Laura Mančinska, Thor Gabelgaard Nielsen, and Jitendra Prakash with the affirmative answer and reports their self-testing result for convex combinations of the two strategies.
+
+Previous manuscript commit: `216b05742d2edefa0b0a939bb68b782c05378ad1`
+
+## 中文题面
+
+粘合魔方阵游戏是否自测试局部维数为四的最大纠缠态 $\lvert\Phi_4\rangle=\frac12\sum_{j=0}^{3}\lvert j\rangle_A\otimes\lvert j\rangle_B$？
+
+证明存在使用 $\lvert\Phi_4\rangle$ 且胜率为一的策略，并且存在 $\varepsilon_0\ge 0$ 和满足 $\delta(0)=0$ 的连续函数 $\delta\colon[0,\infty)\to[0,\infty)$，使得下列条件成立。对每个 $0\le\varepsilon\le\varepsilon_0$，以及每个共享单位向量 $\lvert\psi\rangle\in H_A\otimes H_B$ 且胜率至少为 $1-\varepsilon$ 的有限维投影测量量子策略，存在有限维辅助希尔伯特空间 $K_A,K_B$、局部线性等距映射 $U_A\colon H_A\to\mathbb C^4\otimes K_A$ 和 $U_B\colon H_B\to\mathbb C^4\otimes K_B$，以及单位向量 $\lvert\eta\rangle\in K_A\otimes K_B$，使得
+$$
+\big\|(U_A\otimes U_B)\lvert\psi\rangle-\lvert\Phi_4\rangle\otimes\lvert\eta\rangle\big\|\le\delta(\varepsilon).
+$$
+式中，右侧张量因子按两方的局部输出空间重排。结论描述的是共享状态。

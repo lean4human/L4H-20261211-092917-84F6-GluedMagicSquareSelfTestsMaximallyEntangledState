@@ -1,7 +1,7 @@
 import Mathlib
 
 def wishpool_target_prop : Prop :=
-  let variables : Fin 11 → List (Fin 18) := fun q =>
+  let contextVariables : Fin 11 → List (Fin 18) := fun q =>
     match q.val with
     | 0 => [0, 1, 2]
     | 1 => [3, 4, 5]
@@ -14,7 +14,7 @@ def wishpool_target_prop : Prop :=
     | 8 => [10, 13, 16]
     | 9 => [11, 14, 17]
     | _ => [2, 5, 8, 9, 12, 15]
-  let Answer := fun q : Fin 11 => Fin (variables q).length → Bool
+  let Answer := fun q : Fin 11 => Fin (contextVariables q).length → Bool
   let Alice := fun d : ℕ => (q : Fin 11) → Answer q → Fin d → Fin d → ℂ
   let Bob := fun d : ℕ => Fin 18 → Bool → Fin d → Fin d → ℂ
   let identityEntry := fun {d : ℕ} (r s : Fin d) =>
@@ -33,16 +33,16 @@ def wishpool_target_prop : Prop :=
     Finset.univ.sum (fun i : I =>
       Finset.univ.sum (fun j : J => U r i * V s j * ψ i j))
   let winningWeight := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ)
-      (A : Alice a) (B : Bob b) (q : Fin 11) (k : Fin (variables q).length)
+      (A : Alice a) (B : Bob b) (q : Fin 11) (k : Fin (contextVariables q).length)
       (x : Answer q) (y : Bool) =>
-    let parity := (Finset.univ.sum (fun j : Fin (variables q).length =>
+    let parity := (Finset.univ.sum (fun j : Fin (contextVariables q).length =>
       if x j then (1 : ℕ) else 0)) % 2
     if parity = (if q.val = 10 then 1 else 0) ∧ x k = y then
-      normSq (actLocally (A q x) (B ((variables q).get k) y) ψ)
+      normSq (actLocally (A q x) (B ((contextVariables q).get k) y) ψ)
     else 0
   let score := fun {a b : ℕ} (ψ : Fin a → Fin b → ℂ) (A : Alice a) (B : Bob b) =>
     (Finset.univ.sum (fun q : Fin 11 =>
-      Finset.univ.sum (fun k : Fin (variables q).length =>
+      Finset.univ.sum (fun k : Fin (contextVariables q).length =>
         Finset.univ.sum (fun x : Answer q =>
           Finset.univ.sum (fun y : Bool => winningWeight ψ A B q k x y))))) / 36
   let isIsometry := fun {d : ℕ} {K : Type} [Fintype K] (U : K → Fin d → ℂ) =>
