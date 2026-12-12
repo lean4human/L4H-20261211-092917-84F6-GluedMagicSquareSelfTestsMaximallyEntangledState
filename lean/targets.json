@@ -34,11 +34,11 @@
         "locator": "Further work, item six, page eight of the fifth preprint version. See also Preliminaries on pages ten through twelve and Section Nine, Figure Four, on page thirty-nine.",
         "path": "README.md",
         "prior_credit": "Cui, Mehta, Mousavi, and Nezhadi posed the state self-testing question and gave explicit perfect strategies. Their fifth preprint version credits Laura Mančinska, Thor Gabelgaard Nielsen, and Jitendra Prakash with the affirmative answer and reports their self-testing result for convex combinations of the two strategies.",
-        "revision": "216b05742d2edefa0b0a939bb68b782c05378ad1",
-        "sha256": "5a707f0e9da1cc91ba0a4aef29a73f35139f2e8e5787fd09eba287ab8019a528"
+        "revision": "7f4569a94e29a2984d9cb2dde9b9abde2763445f",
+        "sha256": "7066e6a058e3314a6aae2cbc8fc75a026daec27d94ab84a76f6e25956d998e0c"
       },
       "state": "preparing",
-      "target_digest": "7bf911fd03ba82394d00b713264eddc036c9c27e18c37b633495439941c0ac52"
+      "target_digest": "e26052254bd755022536b9a0fa8c5d721b001a2bdf0316dd271390446a61a90d"
     }
   }
 }
